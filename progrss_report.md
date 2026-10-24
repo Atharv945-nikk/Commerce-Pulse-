@@ -14,4 +14,26 @@
 The preview includes invoice, product code, description, quantity, invoice date, price, customer ID, and country.
 
 ### Next session
-Continue EDA by checking the workbook sheets, dataset size, column types, missing values, duplicates, and unusual values.
+Continue EDA by checking the workbook sheets, dataset size, column types, missing values, duplicates, and unusual values.   
+
+
+## Day 2 — Data Audit (October 24, 2026)
+
+### Completed
+- Loaded both yearly sheets from Online Retail II and combined them for inspection.
+- Checked the date range, missing values, exact duplicate rows, and unusual transaction values.
+- Kept the original dataset unchanged; no rows have been removed or edited.
+
+### Audit findings
+- Dataset size: **1,067,371 rows and 8 columns**.
+- Date range: **December 1, 2009 to December 9, 2011**; no blank or unparseable invoice dates.
+- Missing values: **Customer ID — 243,007 (22.77%)**; **Description — 4,382 (0.41%)**; none in the other columns.
+- Exact duplicate rows: **34,335 (3.22%)**. Counted for review; not removed.
+- Quantity: **22,950 negative**, **0 zero**, and **1,044,421 positive** rows.
+- Price: **6,202 zero** and **5 negative** rows.
+- Quantity ranges from **−80,995 to 80,995**. Price ranges from **−53,594.36 to 38,970**.
+- Most C-prefixed invoice rows have negative quantities (**19,493 of 19,494**), but **3,457 negative-quantity rows do not have a C prefix**.
+- Examples of unusual records include “Adjust bad debt,” “Manual,” “Bank Charges,” “AMAZON FEE,” “lost,” and “damages.” These need context before cleaning decisions are made.
+
+### Next session
+Begin data cleaning using the audit findings. Document each decision and preserve the raw dataset.
