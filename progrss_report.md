@@ -33,7 +33,22 @@ Continue EDA by checking the workbook sheets, dataset size, column types, missin
 - Price: **6,202 zero** and **5 negative** rows.
 - Quantity ranges from **−80,995 to 80,995**. Price ranges from **−53,594.36 to 38,970**.
 - Most C-prefixed invoice rows have negative quantities (**19,493 of 19,494**), but **3,457 negative-quantity rows do not have a C prefix**.
-- Examples of unusual records include “Adjust bad debt,” “Manual,” “Bank Charges,” “AMAZON FEE,” “lost,” and “damages.” These need context before cleaning decisions are made.
+- Examples of unusual records include “Adjust bad debt,” “Manual,” “Bank Charges,” “AMAZON FEE,” “lost,” and “damages.” These need context b    efore cleaning decisions are made.
 
 ### Next session
 Begin data cleaning using the audit findings. Document each decision and preserve the raw dataset.
+
+
+
+## Day 3 — Initial Data Cleaning (October 25, 2026)
+
+### Completed
+- Created `df_clean` as a separate copy of the full dataset.
+- Removed 34,335 exact duplicate rows; 1,033,036 rows remain.
+- Filled 2,974 missing descriptions using a single consistent description for the same StockCode; 1,301 descriptions remain missing.
+- Converted InvoiceDate to datetime and identifier columns to suitable types.
+- Kept rows with missing Customer IDs and unusual quantities or prices for later analysis.
+- Saved the cleaned copy to `data/processed/online_retail_II_cleaned.csv.gz` (13.95 MB).
+
+### Cleaning note
+The original Excel dataset was not changed. This is an initial conservative cleaned version; any further filtering will depend on the EDA and documented analysis rules.a
