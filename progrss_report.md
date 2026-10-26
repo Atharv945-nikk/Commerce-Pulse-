@@ -35,6 +35,9 @@ Continue EDA by checking the workbook sheets, dataset size, column types, missin
 - Most C-prefixed invoice rows have negative quantities (**19,493 of 19,494**), but **3,457 negative-quantity rows do not have a C prefix**.
 - Examples of unusual records include “Adjust bad debt,” “Manual,” “Bank Charges,” “AMAZON FEE,” “lost,” and “damages.” These need context b    efore cleaning decisions are made.
 
+
+
+
 ### Next session
 Begin data cleaning using the audit findings. Document each decision and preserve the raw dataset.
 
@@ -52,3 +55,19 @@ Begin data cleaning using the audit findings. Document each decision and preserv
 
 ### Cleaning note
 The original Excel dataset was not changed. This is an initial conservative cleaned version; any further filtering will depend on the EDA and documented analysis rules.a
+
+
+Day 4 — Initial Exploratory Data Analysis (October 26, 2026)
+Completed
+- Loaded the cleaned dataset into the EDA notebook: 1,033,036 rows and 8 columns.
+- Reviewed monthly recorded line value and created a monthly trend chart.
+- Explored product, country, and customer patterns.
+- Kept the cleaned dataset unchanged during EDA.
+Preliminary findings
+- Monthly recorded line value was highest in November 2010 (£1,416,697.20) and November 2011 (£1,456,145.80). December 2011 is partial; the dataset ends on December 9.
+- In the provisional product view, Regency Cakestand 3 Tier had the highest net recorded line value (£314,045.02), followed by White Hanging Heart T-Light Holder (£248,159.10) and Party Bunting (£147,079.73).
+- In the provisional country view, the United Kingdom had the most transaction lines (945,126) and the highest net recorded line value (approximately £16.16 million).
+- In the provisional merchandise view, the top 10 identified customers represented 16.31% of customer-attributed net recorded line value.
+- Two inspected cancellation pairs offset exactly: StockCode 23166 (£77,183.60 and −£77,183.60) and StockCode 23843 (£168,469.60 and −£168,469.60).
+
+
