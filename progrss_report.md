@@ -71,3 +71,27 @@ Preliminary findings
 - Two inspected cancellation pairs offset exactly: StockCode 23166 (£77,183.60 and −£77,183.60) and StockCode 23843 (£168,469.60 and −£168,469.60).
 
 
+
+## Day 5 — EDA Validation (October 27, 2026)
+
+### Completed
+- Recalculated the monthly recorded line value ranking, including a check that excluded partial December 2011.
+- Rechecked the top product ranking using signed quantities and values, excluding the known postage and adjustment stock codes.
+- Checked two very large positive and negative quantity pairs to see how they netted.
+- Recalculated country shares and the top 10 customers’ share among customers with an ID.
+
+### Validated results
+- **Monthly pattern:** November 2011 ranked first at **£1,456,145.80**, followed by November 2010 at **£1,416,697.20**. Excluding partial December 2011 did not change the top five months.
+- **Product ranking:** Regency Cakestand 3 Tier (StockCode 22423) ranked first in the provisional merchandise view, with **£314,045.02** net recorded line value.
+- **Reversal examples:** StockCodes **23166** and **23843** each had a large positive row and an equal negative row. Each pair netted to **zero quantity and £0 recorded line value**.
+- **Country pattern:** The United Kingdom represented **85.37%** of net recorded line value in the provisional merchandise view.
+- **Customer concentration:** The top 10 identifiable customers accounted for **16.31%** of identifiable-customer net recorded line value: **£2,668,893.11 of £16,363,133.78**.
+
+### Interpretation and limitations
+- “Recorded line value” means **Quantity × Price**. It is not confirmed revenue.
+- Product, country, and customer comparisons excluded nine known postage or adjustment stock codes and retained negative rows so reversals could offset positive rows.
+- About **24.37%** of UK transaction lines have no Customer ID. Customer results therefore describe identifiable records only.
+- The monthly peaks are descriptive results; they do not prove sales growth or seasonality.
+
+### Next
+The initial EDA and its planned validation are complete. Keep these definitions and caveats with the findings when presenting the analysis.
