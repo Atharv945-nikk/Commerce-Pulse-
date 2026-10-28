@@ -95,3 +95,35 @@ Preliminary findings
 
 ### Next
 The initial EDA and its planned validation are complete. Keep these definitions and caveats with the findings when presenting the analysis.
+
+process report 
+
+
+
+
+
+
+
+9:59 PM
+
+
+
+
+
+
+## Day 6 — SQL Setup (October 28, 2026)
+
+### Completed
+- Created 03_sql_and_business_analysis.ipynb in the notebooks folder.
+- Loaded the cleaned dataset from data\online_retail_II_cleaned.csv.
+- Created the SQLite database data\commercepulse.db and loaded the data into a table named transactions.
+- Confirmed that the table contains 1,033,036 rows and nine columns.
+- Checked the table schema and displayed a sample of the saved records.
+- Added line_value, calculated as Quantity × Price. This is recorded line value, not confirmed revenue.
+### Schema notes
+- Invoice and stock codes are stored as text.
+- Quantity and Customer ID are integers; missing Customer IDs remain NULL.
+- Invoice dates are timestamps.
+- Price and line value are real numbers.
+### Next session
+Write and run at least five SQL queries to answer business questions supported by the dataset. Save the queries in sql\business_questions.sql.
