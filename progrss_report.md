@@ -127,3 +127,24 @@ process report
 - Price and line value are real numbers.
 ### Next session
 Write and run at least five SQL queries to answer business questions supported by the dataset. Save the queries in sql\business_questions.sql.
+
+
+Day 7 — SQL Business Analysis (October 30, 2026)
+
+Completed
+- Ran five SQL queries against the SQLite transactions table.
+- Saved the queries in sql\business_question.sql and saved the work in notebooks\03_sql_and_business_analysis.ipynb.
+Query results
+- Monthly values: November 2011 had the highest recorded line value: £1,456,145.80. December 2011 is partial because the dataset ends on December 9.
+- Products: Regency Cakestand 3 Tier ranked first in the provisional merchandise view at £314,045.02 net recorded line value. Negative rows were retained; known postage and adjustment codes were excluded.
+- Countries: The United Kingdom ranked first at £16,159,571.52 net recorded line value in the same provisional view.
+- Customer invoice-code proxy: 4,255 of 5,881 customers with at least one non-C-prefixed invoice code had more than one such code (72.35%). This does not confirm repeat purchases.
+- C-prefixed invoice lines: The United Kingdom had the most (16,291 of 948,321 lines; 1.72%). Higher shares in countries such as the USA and Japan came from much smaller row counts.
+
+Interpretation notes
+- line_value is quantity × price and is reported as recorded line value, not confirmed revenue.
+- C-prefixed line share is not a confirmed cancellation rate; some negative-quantity rows have no C prefix.
+- Invoice codes are not the same as completed purchases.
+
+Next session
+Create customer-level features for the next phase, including recency, frequency, and monetary value with clear definitions.
