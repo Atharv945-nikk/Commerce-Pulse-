@@ -148,3 +148,17 @@ Interpretation notes
 
 Next session
 Create customer-level features for the next phase, including recency, frequency, and monetary value with clear definitions.
+## Day 8 — Customer Features and Provisional RFM Scoring (October 31, 2026)
+
+### Completed
+- Built a customer-level feature table from the cleaned transaction data, using December 10, 2011 as the reference date (one day after the final invoice date).
+- Calculated each customer’s last qualifying activity date and recency in days.
+- Created a provisional frequency measure by counting non-C invoice codes, and a provisional monetary measure by summing positive recorded line values.
+- Checked the feature table and assigned quintile scores from 1 to 5 for Recency, Frequency, and Monetary value. Higher scores represent more recent activity, greater invoice-code frequency, or higher positive recorded value.
+- Scored 5,853 customers. Each R, F, and M score group contained approximately 1,170 customers.
+- Saved the customer feature table to `data/processed/customer_features_provisional.csv` and the scored table to `data/processed/customer_rfm_scores_provisional.csv`.
+
+### Notes and limitations
+- Frequency is a proxy based on non-C invoice codes, not confirmed completed orders.
+- Monetary value is the sum of positive recorded line values and does not net linked cancellation rows; it should not be described as final customer spend.
+- Treat the RFM scores and any segments based on them as provisional until cancellation handling and validation are complete.
