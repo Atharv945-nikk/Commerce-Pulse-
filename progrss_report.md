@@ -246,3 +246,26 @@ Continue evaluating the model by reviewing performance across the test snapshots
 
 ### Next session
 Begin cancellation analysis with a clear definition of the numerator, denominator, and cancellation-associated value; avoid describing the estimated amount as confirmed lost revenue.
+
+## Day 13 — Cancellation-Associated Analysis (November 15, 2026)
+
+### Completed
+- Audited invoice prefix and quantity-sign patterns in the cleaned SQLite transactions table.
+- Defined cancellation-associated lines provisionally as C-prefixed invoice rows with negative quantities. The audit found 19,103 such lines; the single C-prefixed positive-quantity row and non-C negative-quantity rows were not treated as cancellation-associated under this definition.
+- For merchandise comparisons, required positive prices and excluded 17 known postage, adjustment, fee, sample, commission, gift, or unclear stock codes. The source transaction table was not changed.
+- Compared cancellation-associated absolute recorded line value with positive merchandise recorded value overall and by product code and country.
+- Saved provisional outputs: `data/processed/cancellation_overall_summary_provisional.csv`, `data/processed/cancellation_product_summary_provisional.csv`, and `data/processed/cancellation_country_summary_provisional.csv`.
+
+### Findings
+- After the merchandise filters, the comparison contained 17,926 cancellation-associated lines with £716,808.03 absolute recorded value and 1,003,650 positive merchandise lines with £19,658,722.81 positive recorded value.
+- Cancellation-associated value divided by positive merchandise recorded value was 3.65% under these filters. This is a descriptive value ratio, not a cancellation rate or confirmed lost revenue.
+- Product codes 23843 (Paper Craft, Little Birdie) and 23166 (Medium Ceramic Top Storage Jar) ranked highest by associated value at £168,469.60 and £77,479.64 respectively. These include very large reversal records reviewed earlier and should be investigated in context.
+- The United Kingdom had the largest associated amount (£632,343.90), alongside by far the largest transaction base. The USA had the highest displayed country value ratio (26.27%) on a much smaller base (£2,080.32 associated value versus £7,920.01 positive value across 404 positive lines). Spain's displayed ratio was 13.25%.
+
+### Notes and limitations
+- C-prefixed negative-quantity lines are a documented proxy based on observed invoice conventions. They have not been matched one-to-one to original purchases.
+- Associated values are not proof of lost revenue. Ratios can be unusually high when positive comparison value is small or when large reversals occur.
+- Special and unclear stock codes were excluded only from merchandise comparisons and remain in the source data for separate treatment.
+
+### Next session
+Begin the dashboard overview and product/country views using saved, verified analysis outputs and clearly displayed metric definitions.
