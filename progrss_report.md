@@ -162,3 +162,87 @@ Create customer-level features for the next phase, including recency, frequency,
 - Frequency is a proxy based on non-C invoice codes, not confirmed completed orders.
 - Monetary value is the sum of positive recorded line values and does not net linked cancellation rows; it should not be described as final customer spend.
 - Treat the RFM scores and any segments based on them as provisional until cancellation handling and validation are complete.
+
+## Day 9 — Provisional RFM Customer Groups (November 14, 2026)
+
+### Completed
+- Loaded the saved provisional RFM score table and confirmed it contained 5,853 customers and 11 columns.
+- Grouped customers using explicit rules based on Recency, Frequency, and Monetary scores: Champions, Loyal / frequent, Potential loyalists, At risk, Hibernating, and Other.
+- Compared group sizes, average recency, average frequency proxy, average positive recorded value, and each group’s share of total positive recorded value.
+- Saved the customer-level table with group labels to `data/processed/customer_rfm_segments_provisional.csv`.
+- Saved the group summary to `data/processed/customer_rfm_segment_summary_provisional.csv`.
+
+### Findings
+- Hibernating was the largest group by customer count: 1,512 customers (25.83%), with average recency of about 457 days.
+- Champions included 1,279 customers (21.85%) and had average recency of about 20 days.
+- Champions accounted for £11,610,472.46, or 67.97% of the total positive recorded value in the provisional customer table.
+- Loyal / frequent customers accounted for 10.77% of positive recorded value; At risk customers accounted for 9.34%.
+
+### Notes and limitations
+- Group labels describe score patterns and do not confirm loyalty, churn, or future behavior.
+- Frequency is based on non-C invoice-code counts, not confirmed completed order counts.
+- Monetary values sum positive recorded line values and do not net linked cancellation rows. They are not final net spend or confirmed revenue.
+- The groups and value shares should be reviewed after cancellation handling and feature validation.
+
+## Day 10 — Retention Model Feasibility (November 14, 2026)
+
+### Completed
+- Checked whether the transaction data supports a provisional 90-day recorded-inactivity outcome.
+- Used the same purchase-like rule as the earlier customer features: identifiable customer, non-C invoice, positive quantity and price, and exclusion of known special stock codes.
+- Confirmed the qualifying view covers December 1, 2009 to December 9, 2011, with 776,854 transaction lines, 5,853 identifiable customers, and 36,610 distinct invoice codes.
+- Built 16 month-end customer snapshots with at least 180 days of prior history and a complete 90-day follow-up window, producing 66,741 customer snapshot rows.
+- Defined the provisional label: 1 means no qualifying purchase-like activity was recorded in the 90 days after the snapshot; 0 means activity was recorded.
+- Checked a chronological split: training contains 41,674 rows across 11 dates through March 31, 2011; testing contains 15,360 rows across June 30 to August 31, 2011. April 30 and May 31 were left out as a 90-day gap.
+
+### Feasibility results and limitations
+- The no-activity label share was 57.92% in training and 61.78% in testing, so the test period has a similar but somewhat higher share.
+- The data supports an exploratory baseline, but only 16 snapshot dates are available, and customers may appear in multiple snapshots.
+- The label measures recorded inactivity in this dataset, not permanent churn.
+- Customer ID must not be used as a model feature. Model inputs must use information available on or before each snapshot date.
+
+### Next session
+Compare a simple majority-class baseline with an interpretable model using only snapshot-safe customer features, then evaluate performance on the later test period.
+
+## Day 11 — Inactivity Baseline and Logistic Regression (November 14, 2026)
+
+### Completed
+- Used the Day 10 chronological split and modeled the provisional 90-day recorded-inactivity label (1 = no qualifying purchase-like activity in the following 90 days).
+- Kept customer ID and snapshot date out of the model inputs. Used recency, invoice-code frequency proxy, and positive recorded value; log-transformed the frequency and value features and scaled the inputs for logistic regression.
+- Compared a majority-class baseline with logistic regression on the later test snapshots.
+- Reviewed logistic regression coefficients to understand the direction of feature associations.
+
+### Test results
+- Majority-class baseline: accuracy 0.618, inactivity precision 0.618, inactivity recall 1.000, inactivity F1 0.764, ROC-AUC 0.500.
+- Logistic regression: accuracy 0.744, inactivity precision 0.774, inactivity recall 0.825, inactivity F1 0.799, ROC-AUC 0.802.
+- Logistic regression correctly identified 7,833 of 9,489 test snapshots labeled with no activity. It missed 1,656 such snapshots and flagged 2,283 activity-observed snapshots as inactive.
+
+### Coefficient interpretation and limitations
+- Recency had a positive coefficient (0.464; odds ratio 1.590 per standard-deviation increase), associated with higher odds of the inactivity label.
+- Frequency proxy had a negative coefficient (-0.549; odds ratio 0.577); positive recorded value also had a negative coefficient (-0.299; odds ratio 0.742). Higher values of these features were associated with lower odds of the inactivity label, holding the other inputs constant.
+- Coefficients describe model associations, not causal effects or probability changes.
+- Results are preliminary: the label is recorded inactivity rather than confirmed churn, only three snapshot dates are in the test period, and customers appear in multiple snapshots. Frequency and monetary inputs are proxies and cancellation rows have not been reconciled.
+
+### Next session
+Continue evaluating the model by reviewing performance across the test snapshots and checking its errors and limitations before deciding whether to retain it in the project.
+
+## Day 12 — Model Evaluation and Error Review (November 15, 2026)
+
+### Completed
+- Evaluated logistic regression separately on each of the three test snapshot dates.
+- Reviewed examples of false alerts (predicted inactivity, but activity was observed) and missed inactivity cases (no activity observed, but the model predicted activity).
+- Recorded the performance pattern and limitations in `notebooks/05_retention_model.ipynb`.
+
+### Test-period results by snapshot
+- June 30, 2011: accuracy 0.761; ROC-AUC 0.816.
+- July 31, 2011: accuracy 0.750; ROC-AUC 0.811.
+- August 31, 2011: accuracy 0.721; ROC-AUC 0.791.
+- Performance was fairly consistent across these dates, with the lowest metrics on the August snapshot.
+
+### Error review and limitations
+- Some false alerts were customers with long gaps since their last recorded activity who returned during the next 90 days. Long recency alone does not guarantee continued inactivity.
+- Some missed inactivity cases had high historical frequency or value but no qualifying activity in the following 90 days. Strong history does not guarantee near-term activity.
+- The same customer appears in multiple monthly snapshots, so snapshot rows are not independent or unique people.
+- The outcome remains a recorded-inactivity proxy, not confirmed churn. Evaluation covers only three test dates, and cancellation handling has not been reconciled.
+
+### Next session
+Begin cancellation analysis with a clear definition of the numerator, denominator, and cancellation-associated value; avoid describing the estimated amount as confirmed lost revenue.
